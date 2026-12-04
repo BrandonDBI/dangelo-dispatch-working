@@ -1387,3 +1387,21 @@
 .restItems .done{text-decoration:none}
 .restItems .restItemCompletedDate{display:inline;margin:0 0 0 3px;font-size:10px;font-weight:400;color:#8793a3;text-decoration:none;white-space:nowrap}
 .fieldJobItemName .fieldCompletedDate{display:block;margin-top:4px;font-weight:700;color:#475569}
+
+/* Composite road: compact two-stage controls, replacing the standard completion control. */
+#restModalRoot .riStages[style*="display: none"],#restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]) .riDone{display:none!important}
+#restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]){grid-template-columns:minmax(0,1fr) minmax(185px,.75fr) auto;gap:10px 14px}
+#restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]) .riType{grid-column:1;grid-row:1}
+#restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]) .riStages{grid-column:2;grid-row:1}
+#restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]) .riRemove{grid-column:3;grid-row:1}
+#restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]) .riPhotos{grid-column:1/-1;justify-self:start}
+#restModalRoot .riStages,#restModalRoot .fieldStages{padding:8px 12px;border:1px solid #d9dfe6;border-radius:8px;background:#fff;gap:8px!important;min-width:0}
+#restModalRoot .riStages label,#restModalRoot .fieldStages label{display:flex!important;flex-direction:row;align-items:center;gap:9px!important;margin:0!important;font-size:13px;line-height:1.35;white-space:nowrap;cursor:pointer}
+#restModalRoot .riStages input[type="checkbox"],#restModalRoot .fieldStages input[type="checkbox"]{appearance:auto!important;width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;margin:0!important;padding:0!important;flex:none;accent-color:#231f20}
+#restModalRoot .fieldStages{grid-column:1/-1}
+#restModalRoot .fieldJobControl:has(.fieldStages) .fieldComplete{display:none!important}
+@media(max-width:600px){
+ #restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]){grid-template-columns:minmax(0,1fr) auto}
+ #restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]) .riStages{grid-column:1/-1;grid-row:2}
+ #restModalRoot .restItemEdit:has(.riStages[style*="display: flex"]) .riRemove{grid-column:2;grid-row:1}
+}
